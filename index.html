@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tradopoli - Impara il trading giocando</title>
+<meta name="description" content="Tradopoli: il gioco gratuito per imparare il trading da zero, con grafici veri dell'oro e storie di truffe reali. Niente da scaricare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0E13;--bg2:#0E141B;--card:#121821;--line:#222B36;--tx:#EEF2F6;--soft:#B4C0CC;--mute:#94A3B3;--gold:#F5B942;--ok:#2BC48A;--no:#F2555A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.btn{display:inline-block;background:var(--gold);color:#0A0E13;text-decoration:none;font-weight:700;font-size:18px;padding:16px 28px;border-radius:14px;animation:glow 1.8s ease-out infinite}
+.btn.sm{font-size:15px;padding:10px 18px;animation:none}
+.ghost{display:inline-block;border:1px solid #2A3542;color:var(--tx);text-decoration:none;font-weight:600;font-size:18px;padding:15px 24px;border-radius:14px}
+@keyframes glow{from{box-shadow:0 0 0 0 rgba(245,185,66,.45)}to{box-shadow:0 0 0 18px rgba(245,185,66,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+header.top{position:sticky;top:0;z-index:5;background:rgba(10,14,19,.88);backdrop-filter:blur(8px);border-bottom:1px solid #1A222C}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.05em}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(10,14,19,.25),rgba(10,14,19,.65) 45%,#0A0E13 96%),url(img/hero.jpg) center/cover}
+.hero .wrap{padding-top:120px;padding-bottom:64px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #3A4552;background:rgba(10,14,19,.6);border-radius:99px;padding:6px 14px;font-size:14px;color:#C5D0DB}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.02;margin:20px 0 16px;max-width:13em}
+.hero h1 span{color:var(--gold)}
+.hero p.sub{font-size:clamp(18px,2.2vw,21px);color:#D3DCE4;max-width:34em;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.note{margin-top:16px;font-size:15px;color:#C5D0DB}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:40px}
+.stats b{display:block;font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.1}
+.stats span{font-size:14px;color:var(--mute)}
+section{padding:84px 0}
+section.alt{background:var(--bg2);border-top:1px solid #1A222C;border-bottom:1px solid #1A222C}
+.kick{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:8px}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:12px}
+.lead{color:var(--soft);font-size:19px;max-width:38em;margin:0 0 40px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.card h3{font-size:22px;margin:14px 0 6px}
+.card p{margin:0;color:var(--soft)}
+.num{width:46px;height:46px;border-radius:14px;background:#1E1708;color:var(--gold);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
+.map{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.map img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.map div{padding:20px 22px 24px}
+.map small{color:var(--gold);font-weight:700;font-size:14px}
+.map h3{font-size:23px;margin:4px 0 6px}
+.map p{margin:0;color:var(--soft)}
+.split{display:flex;flex-wrap:wrap;gap:44px;align-items:center}
+.split>*{flex:1 1 420px;min-width:0}
+.chart{border-radius:18px;display:block;width:100%;border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{border:1px solid #2A3542;border-radius:99px;padding:6px 13px;font-size:15px;color:#C5D0DB}
+.daily{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.share{background:#0A0E13;border:1px dashed #3A4552;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px;color:#C5D0DB;white-space:pre-line}
+.scam{background:#2A1215;border:2px solid var(--no);border-radius:18px;padding:16px 18px;margin-top:12px}
+.scam small{display:block;color:#F7A3A6;margin-top:4px;font-size:14px}
+.okc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px;color:var(--soft)}
+.coin{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 80px rgba(245,185,66,.35);margin:0 auto}
+.gold{background:var(--gold);color:#0A0E13;border-radius:28px;padding:48px 40px}
+.gold h2{line-height:1.05}
+.gold p{font-size:18px;max-width:34em;margin:0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 70px;position:relative;color:var(--soft)}
+.steps li b{color:var(--tx)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#0A0E13;font-weight:700;display:grid;place-items:center}
+.final{text-align:center}
+.final p{color:var(--soft);font-size:19px;margin:0 auto 28px;max-width:30em}
+footer{border-top:1px solid #1A222C;padding:32px 0 44px;font-size:14px;color:var(--mute)}
+@media(max-width:560px){section{padding:64px 0}.gold{padding:34px 24px}.hero{min-height:92vh}.btn{width:100%;text-align:center}.ghost{width:100%;text-align:center}.top .btn.sm{width:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<div class="logo"><img src="img/coin.jpg" alt="">TRADOPOLI</div>
+<a class="btn sm" href="/gioca/">Gioca ora</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div class="pill"><i></i>Formazione, non consigli di investimento</div>
+<h1>Impara il trading <span>giocando</span>. Prima di rischiare un euro.</h1>
+<p class="sub">Livelli da 3 minuti, grafici veri dell'oro e storie di truffe reali. Parti da zero e arriva fino al castello del Leone.</p>
+<div class="ctas">
+<a class="btn" href="/gioca/">Gioca gratis ora</a>
+<a class="ghost" href="#come">Come funziona</a>
+</div>
+<div class="note">Niente da scaricare: si gioca dal browser, su telefono o computer.</div>
+<div class="stats">
+<div><b>14</b><span>livelli in 3 mappe</span></div>
+<div><b>116</b><span>grafici veri dell'oro</span></div>
+<div><b>3 min</b><span>per livello</span></div>
+<div><b>0 €</b><span>per sempre</span></div>
+</div>
+</div></div>
+
+<section id="come"><div class="wrap">
+<div class="kick">Come funziona</div>
+<h2>Più gioco, meno teoria</h2>
+<p class="lead">Ogni livello dura pochi minuti e finisce sempre con qualcosa di nuovo da saper leggere su un grafico.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Una storia corta</h3><p>Sofia, trader da vent'anni, ti spiega l'idea in due frasi. Poi si gioca subito.</p></div>
+<div class="card"><div class="num">2</div><h3>Un mini-gioco</h3><p>Trascini carte, scegli prezzi, leggi candele, scopri truffe. Ogni risposta, giusta o sbagliata, ti dice il perché.</p></div>
+<div class="card"><div class="num">3</div><h3>Le tue scelte</h3><p>Situazioni vere in cui decidi tu. Le scelte giuste ti fanno guadagnare Genesis Coin, quelle sbagliate te li fanno perdere.</p></div>
+<div class="card"><div class="num">4</div><h3>Una lezione di grafico</h3><p>A fine livello un grafico vero dell'oro: trend, supporti, medie mobili, Fibonacci. E l'anteprima della prossima.</p></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="kick">Il viaggio</div>
+<h2>Tre mappe, un boss</h2>
+<p class="lead">Ogni livello sblocca il successivo. Per entrare nell'ultima mappa devi prima sconfiggere il Guru.</p>
+<div class="grid">
+<div class="map"><img src="img/l1.jpg" alt="Due mercanti si scambiano monete d'oro" loading="lazy"><div><small>Mappa 1 · 6 livelli</small><h3>Il mercato</h3><p>Chi compra e chi vende, come nasce il prezzo, la borsa, le candele, gli orari dei mercati.</p></div></div>
+<div class="map"><img src="img/l7.jpg" alt="Il Guru con l'auto di lusso" loading="lazy"><div><small>Mappa 2 · 5 livelli + boss</small><h3>Difenditi dalle truffe</h3><p>Guru, rendimenti garantiti, broker non autorizzati, gruppi di segnali. Alla fine affronti il Guru in persona, a tempo.</p></div></div>
+<div class="map"><img src="img/l12.jpg" alt="Il Toro e l'Orso si affrontano" loading="lazy"><div><small>Mappa 3 · 3 livelli</small><h3>Mettiti alla prova</h3><p>Toro contro Orso, le emozioni che fanno perdere soldi, e l'ultima sfida: indovina cosa ha fatto l'oro.</p></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap split">
+<div>
+<div class="kick">Lezioni su grafici veri</div>
+<h2>Impari a leggere il grafico, non a indovinarlo</h2>
+<p class="lead" style="margin-bottom:0">Quattordici lezioni sull'oro vero, dal 2019 a oggi, con 10-20 candele per volta: chiare anche sul telefono. Nessuno ti dice dove comprare o vendere.</p>
+<div class="tags"><span>Candele</span><span>Massimi e minimi</span><span>Trend</span><span>Laterale</span><span>Supporto</span><span>Resistenza</span><span>Rottura</span><span>Falsa rottura</span><span>Medie mobili</span><span>Fibonacci</span><span>Volume profile</span><span>Confluenza</span></div>
+</div>
+<div><img class="chart" src="img/fib.jpg" alt="Grafico settimanale dell'oro con i livelli di Fibonacci, febbraio - giugno 2025" loading="lazy"></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="kick">Torna ogni giorno</div>
+<h2>Un grafico nuovo ogni giorno</h2>
+<p class="lead">Ogni giorno un grafico vero dell'oro, uguale per tutti. Indovini se poi è salito o sceso, e scopri la notizia che l'ha mosso.</p>
+<div class="daily">
+<div class="card"><div class="num" style="font-size:13px">OGGI</div><h3>Il grafico del giorno</h3><p>Una sola possibilità al giorno. Tieni viva la tua serie di giorni di fila e confrontati con gli amici, come in Wordle.</p>
+<div class="share">Tradopoli · Grafico del giorno #12
+✅ Indovinato · 🔥 serie di 5 giorni
+Tu sai leggere l'oro meglio di me?</div></div>
+<div class="card"><div class="num">30s</div><h3>Sfida lampo: truffa o no?</h3><p>Trenta secondi per smistare più frasi che puoi: a sinistra le truffe, a destra i consigli affidabili. Batti il tuo record e sfida un amico.</p></div>
+<div class="card"><div class="num">📰</div><h3>Le notizie che muovono l'oro</h3><p>Fed, tassi, dollaro, inflazione, guerre, crisi delle banche, elezioni: impari cosa sposta il prezzo e perché.</p></div>
+</div>
+</div></section>
+
+<section id="truffe"><div class="wrap split">
+<div>
+<div class="kick" style="color:var(--no)">La mappa che nessuno ti fa vedere</div>
+<h2>Riconosci una truffa prima che ti costi</h2>
+<p class="lead" style="margin-bottom:0">Guru con la Lamborghini, rendimenti garantiti, gruppi di segnali, finti recuperi. Storie vere, raccontate da chi in questo settore ci lavora.</p>
+</div>
+<div>
+<div class="okc">"Il conto demo serve a fare pratica senza usare soldi veri."</div>
+<div class="scam"><b>"Rendimento garantito del 10% al mese, zero rischi."</b><small>Truffa: nei mercati nessuno può garantire un guadagno.</small></div>
+<div class="okc">"Per verificare un broker, cercalo tu sul sito della Consob."</div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap split">
+<div><img class="coin" src="img/coin-big.jpg" alt="Genesis Coin: un leone con la corona che sfonda una moneta d'oro"></div>
+<div>
+<div class="kick">Genesis Coin</div>
+<h2>Si guadagnano giocando, non si comprano</h2>
+<p class="lead" style="margin-bottom:12px">Ogni scelta giusta, ogni livello, ogni grafico del giorno ti fa guadagnare coin. Ogni errore te ne fa perdere qualcuno.</p>
+<p style="color:var(--mute);font-size:15px;margin:0">I coin non si acquistano, non si scambiano e non valgono denaro.</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="gold">
+<div style="font-weight:700;font-size:15px;margin-bottom:8px">Il premio per chi arriva in fondo</div>
+<h2>Il corso base, gratis</h2>
+<p>Finisci tutti i livelli e sblocchi il corso base: candele, supporti e resistenze, volume profile, gestione del rischio. Per i più audaci, poi, c'è il corso avanzato.</p>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap split">
+<div>
+<div class="kick">Sul telefono</div>
+<h2>Si apre in un attimo</h2>
+<p class="lead" style="margin-bottom:0">Non c'è un'app da scaricare: Tradopoli si gioca dal browser. I tuoi progressi restano salvati sul telefono o sul computer da cui giochi.</p>
+</div>
+<ol class="steps">
+<li><b>Tocca "Gioca gratis ora".</b> Si apre il gioco nel browser.</li>
+<li><b>Mettilo sulla schermata Home.</b> Su iPhone: tasto Condividi, poi "Aggiungi alla schermata Home". Su Android: menu ⋮, poi "Aggiungi a schermata Home".</li>
+<li><b>Torna ogni giorno</b> per il grafico del giorno e tieni viva la tua serie.</li>
+</ol>
+</div></section>
+
+<section class="final"><div class="wrap">
+<h2>Pronto a partire?</h2>
+<p>Il primo livello dura tre minuti. Il castello del Leone ti aspetta.</p>
+<a class="btn" href="/gioca/">Gioca gratis ora</a>
+</div></section>
+
+<footer><div class="wrap">Tradopoli è un progetto di formazione. Non offre consulenza finanziaria né indicazioni su cosa comprare o vendere. Il trading comporta il rischio di perdere il capitale investito. I grafici mostrano prezzi passati dell'oro: i risultati passati non garantiscono quelli futuri.</div></footer>
+
+</body>
+</html>
