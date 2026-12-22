@@ -594,7 +594,7 @@ const el=$(id);el.addEventListener('animationend',()=>el.remove())}
 function a_bc(b){if(!bn.live||b.dataset.hit)return;b.dataset.hit=1;const f=b.dataset.f==='1';bn.sc=Math.max(0,bn.sc+(f?-2:1));snd(!f);$('bns').textContent=bn.sc;b.classList.add(f?'boom':'got');setTimeout(()=>b.remove(),250)}
 function bonusEnd(){if(!bn.live)return;bn.live=0;clearInterval(bn.sp);clearInterval(bn.iv);const r=Math.min(1,bn.sc/15),won=Math.round(bn.v*r);const o=S.coins;S.coins+=won;save();countTo($('wl'),o,S.coins);snd(won>0);
 $('bnf').innerHTML='';$('bnr').innerHTML=`<div class="win"><h2>${r>=1?'Bonus raddoppiato!':won?'Bel colpo!':'Ritenta al prossimo livello'}</h2><p>Hai preso <b>${bn.sc}</b> monete. ${r>=1?`Il bonus del livello raddoppia: <b>+${won} coin</b>.`:`Guadagni <b>+${won} coin</b>${won?`, su ${bn.v} possibili`:''}.`}</p><p class="hint">Le monete rosse «garantito» sono come le promesse dei truffatori: sembrano regali, ma ti fanno perdere.</p><p style="margin-top:12px"><button class="go" data-a="x">Torna alla mappa</button></p></div>`}
-var lpk=null;const LV={6:['l7','g2','g4'],7:['l8','a2'],9:['l10','a1'],10:['l11','a3'],12:['l13','a4']};
+var lpk=null;const LV={0:['l1','l1b'],1:['l2','l2b'],2:['l3','l3b'],3:['l4','l4b'],4:['l5','l5b'],5:['l6','l6b'],6:['l7','g2','g4'],7:['l8','a2'],8:['l9','l9b'],9:['l10','a1'],10:['l11','a3'],11:['l12','l12b'],12:['l13','a4'],13:['l14','l14b']};
 const LIMG=()=>{if(!lpk||lpk.c!==cur){const v=LV[cur]||['l'+(cur+1)];lpk={c:cur,f:v[Math.floor(Math.random()*v.length)]}}return lpk.f};
 const GPOSE=['l7','g2','g3','g4'];
 function specials(){const bu=!!S.stars[10],lu=!!S.stars[6];
